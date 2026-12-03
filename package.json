@@ -1,0 +1,23 @@
+{
+  "name": "pi-runbare",
+  "version": "0.1.0",
+  "description": "Pi extension for runbare — local bare-metal LLM micro-VMs (Inkling-2-Mini, Qwen3-4B) via bared",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "runbare",
+    "local-llm",
+    "apple-silicon",
+    "cuda"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tlpinney/pi-runbare.git"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}
