@@ -15,6 +15,11 @@ const COMPAT = {
   maxTokensField: "max_tokens" as const,
 };
 
+const ALIASED_REFS = new Set([
+  "hf://tlpinney/runbare-inkling-2-mini",
+  "hf://tlpinney/runbare-qwen3-4b",
+]);
+
 const BUILTIN_MODELS = [
   {
     id: "inkling-2-mini",
@@ -59,7 +64,7 @@ export default function (pi: ExtensionAPI) {
         if (res.ok) {
           const json = (await res.json()) as { data?: Array<{ id?: string }> };
           for (const item of json.data ?? []) {
-            if (!item.id || merged.has(item.id)) continue;
+            if (!item.id || merged.has(item.id) || ALIASED_REFS.has(item.id)) continue;
             merged.set(item.id, {
               id: item.id,
               name: `${item.id} (runbare)`,
