@@ -7,15 +7,24 @@ const execFileAsync = promisify(execFile);
 const DEFAULT_BASE_URL = (process.env.RUNBARE_BASE_URL || "http://127.0.0.1:8080/v1").replace(/\/+$/, "");
 const BARE_BIN = process.env.RUNBARE_BIN || "bare";
 
+const COMPAT = {
+  supportsDeveloperRole: false,
+  supportsStore: false,
+  supportsReasoningEffort: false,
+  supportsUsageInStreaming: true,
+  maxTokensField: "max_tokens" as const,
+};
+
 const BUILTIN_MODELS = [
   {
     id: "inkling-2-mini",
     name: "Inkling-2-Mini (26.4B / 3.4B MoE · Q2M3)",
-    reasoning: true,
+    reasoning: false,
     input: ["text"] as ("text" | "image")[],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 4096,
     maxTokens: 2048,
+    compat: COMPAT,
   },
   {
     id: "qwen3-4b",
@@ -25,6 +34,7 @@ const BUILTIN_MODELS = [
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 32768,
     maxTokens: 8192,
+    compat: COMPAT,
   },
 ];
 
