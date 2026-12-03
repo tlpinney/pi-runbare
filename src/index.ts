@@ -10,7 +10,7 @@ const BARE_BIN = process.env.RUNBARE_BIN || "bare";
 const COMPAT = {
   supportsDeveloperRole: false,
   supportsStore: false,
-  supportsReasoningEffort: false,
+  supportsReasoningEffort: true,
   supportsUsageInStreaming: true,
   maxTokensField: "max_tokens" as const,
 };
@@ -19,7 +19,7 @@ const BUILTIN_MODELS = [
   {
     id: "inkling-2-mini",
     name: "Inkling-2-Mini (26.4B / 3.4B MoE · Q2M3)",
-    reasoning: false,
+    reasoning: true,
     input: ["text"] as ("text" | "image")[],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 4096,
