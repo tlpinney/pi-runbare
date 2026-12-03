@@ -22,7 +22,7 @@ const BUILTIN_MODELS = [
     reasoning: true,
     input: ["text"] as ("text" | "image")[],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-    contextWindow: 4096,
+    contextWindow: 32768,
     maxTokens: 2048,
     compat: COMPAT,
   },
@@ -66,8 +66,9 @@ export default function (pi: ExtensionAPI) {
               reasoning: item.id.includes("inkling"),
               input: ["text"],
               cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-              contextWindow: item.id.includes("inkling") ? 4096 : 32768,
+              contextWindow: 32768,
               maxTokens: item.id.includes("inkling") ? 2048 : 8192,
+              compat: COMPAT,
             });
           }
         }
